@@ -1,0 +1,30 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<div class="row align-items-center">
+    <div class="col-lg-7">
+        <h1 class="display-4">Bloxd.io Documentation</h1>
+        <p class="lead">A structured, wiki-style knowledge base for Bloxd.io players, creators, and server administrators.</p>
+        <p>Explore in-depth guides, item and block references, server setup tutorials, and patch notes.</p>
+        <p>
+            <a class="btn btn-primary btn-lg me-2" asp-page="/Docs/Index">Browse Docs</a>
+            <a class="btn btn-outline-secondary btn-lg" asp-page="/Privacy">Privacy</a>
+        </p>
+    </div>
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Quick Links</h5>
+                <ul class="list-unstyled mb-0">
+                    <li><a asp-page="/Docs/Index" class="text-decoration-none">Full documentation index</a></li>
+                    <li><a asp-page="/Docs/Page" asp-route-slug="biomes/biome-overview" class="text-decoration-none">Biome overview</a></li>
+                    <li><a asp-page="/Docs/Page" asp-route-slug="combat/combat-basics" class="text-decoration-none">Combat basics</a></li>
+                    <li><a asp-page="/Docs/Page" asp-route-slug="crafting/crafting-basics" class="text-decoration-none">Crafting basics</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

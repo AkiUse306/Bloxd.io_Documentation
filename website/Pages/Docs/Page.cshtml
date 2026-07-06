@@ -1,0 +1,62 @@
+@page "/Docs/{**Slug}"
+@model website.Pages.Docs.DocPageModel
+@{
+    ViewData["Title"] = Model.DocPage?.Title ?? "Documentation";
+}
+
+<div class="row">
+    <div class="col-lg-3 mb-4">
+        <aside class="border rounded p-3 bg-light docs-sidebar">
+            <div class="mb-3">
+                <h5>Documentation</h5>
+                <p class="small text-muted mb-2">Toggle a section and search the page list.</p>
+                <input id="sidebarSearch" class="form-control" type="search" placeholder="Search sidebar pages" autocomplete="off" />
+                <div class="docs-search-summary text-muted mt-2">Search pages in the sidebar.</div>
+            </div>
+            <div class="doc-sidebar-sections">
+                @foreach (var sectionItem in Model.DocSections)
+                {
+                    var sectionId = $"section-{sectionItem.Name.ToLowerInvariant().Replace(' ', '-').Replace('/', '-')}-nav";
+                    <div class="doc-sidebar-section" data-section="@sectionItem.Name">
+                        <button class="btn btn-sm btn-outline-secondary w-100 text-start mb-2 doc-section-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#@sectionId" aria-expanded="true">
+                            @sectionItem.Name
+                        </button>
+                        <div class="collapse show" id="@sectionId">
+                            <ul class="list-unstyled ms-2">
+                                @foreach (var pageLink in sectionItem.Pages)
+                                {
+                                    <li class="doc-sidebar-item" data-title="@pageLink.Title.ToLowerInvariant()" data-section="@sectionItem.Name.ToLowerInvariant()">
+                                        <a class="nav-link p-1" asp-page="/Docs/Page" asp-route-slug="@(pageLink.Slug)">@pageLink.Title</a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                }
+            </div>
+        </aside>
+    </div>
+    <div class="col-lg-9">
+        @if (Model.DocPage == null)
+        {
+            <div class="alert alert-warning">
+                <h2>Page not found</h2>
+                <p>The requested documentation page could not be found. Return to the <a asp-page="/Docs/Index">documentation index</a>.</p>
+            </div>
+        }
+        else
+        {
+            <article>
+                <h1>@Model.DocPage.Title</h1>
+                @if (!string.IsNullOrWhiteSpace(Model.PageHtml))
+                {
+                    @Html.Raw(Model.PageHtml)
+                }
+                else
+                {
+                    <p>This page has no content.</p>
+                }
+            </article>
+        }
+    </div>
+</div>

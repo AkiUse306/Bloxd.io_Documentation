@@ -1,0 +1,60 @@
+@page "/Docs"
+@model website.Pages.Docs.IndexModel
+@{
+    ViewData["Title"] = "Documentation";
+}
+
+<div class="row">
+    <div class="col-lg-3 mb-4">
+        <aside class="border rounded p-3 bg-light docs-sidebar">
+            <h5 class="mb-3">Documentation Sections</h5>
+            <ul class="nav flex-column">
+                @foreach (var sectionItem in Model.DocSections)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link p-1" asp-page="/Docs/Index" asp-route-section="@(sectionItem.Name)">@sectionItem.Name</a>
+                    </li>
+                }
+            </ul>
+        </aside>
+    </div>
+    <div class="col-lg-9">
+        <div class="mb-4">
+            <h1>Bloxd.io Wiki</h1>
+            <p class="lead">Browse in-depth articles, quick-start tutorials, and reference pages for the Bloxd.io game world.</p>
+            <p>Choose a section to focus your search, or type a keyword to filter available pages.</p>
+        </div>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text">Search</span>
+            <input id="docsSearch" class="form-control" type="search" placeholder="Filter pages by title or section" autocomplete="off" />
+        </div>
+        <div class="docs-search-summary text-muted mb-4">Type to filter the documentation list.</div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.RootIndexHtml))
+        {
+            <section class="mb-4">
+                @Html.Raw(Model.RootIndexHtml)
+            </section>
+        }
+
+        <section>
+            <h2>All Pages</h2>
+            @foreach (var sectionItem in Model.DocSections)
+            {
+                var sectionId = $"section-{sectionItem.Name.ToLowerInvariant().Replace(' ', '-').Replace('/', '-')}.";
+                <div class="mb-3 section-container" data-section="@sectionItem.Name">
+                    <h3>@sectionItem.Name</h3>
+                    <ul class="list-unstyled">
+                        @foreach (var pageItem in sectionItem.Pages)
+                        {
+                            <li class="doc-page-item" data-title="@pageItem.Title.ToLowerInvariant()" data-section="@sectionItem.Name.ToLowerInvariant()">
+                                <a class="text-decoration-none" asp-page="/Docs/Page" asp-route-slug="@(pageItem.Slug)">@pageItem.Title</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+        </section>
+    </div>
+</div>

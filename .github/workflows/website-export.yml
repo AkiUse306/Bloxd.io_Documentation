@@ -1,0 +1,65 @@
+name: Deploy static export of website
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  export-and-deploy:
+    name: Build and export website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore website dependencies
+        run: |
+          dotnet restore website/website.csproj
+
+      - name: Build website
+        run: |
+          dotnet build website/website.csproj -c Release
+
+      - name: Install wget
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget
+
+      - name: Start website locally
+        run: |
+          dotnet run --project website/website.csproj --configuration Release --urls http://127.0.0.1:5000 &
+          echo $! > website.pid
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:5000 > /dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl --silent --fail http://127.0.0.1:5000
+
+      - name: Export static website
+        run: |
+          rm -rf website-export
+          wget --mirror --convert-links --adjust-extension --page-requisites --no-parent --directory-prefix=website-export http://127.0.0.1:5000/
+
+      - name: Stop website
+        if: always()
+        run: |
+          if [ -f website.pid ]; then kill "$(cat website.pid)" || true; fi
+
+      - name: Deploy static export to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./website-export/127.0.0.1:5000
+          publish_branch: gh-pages-website
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com

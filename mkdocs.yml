@@ -1,0 +1,54 @@
+site_name: Bloxd.io Documentation
+site_description: Official Bloxd.io documentation website scaffold
+site_author: Bloxd.io Team
+repo_name: AkiUse306/Bloxd.io_Documentation
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Overview: getting-started/index.md
+      - Installation: getting-started/installation.md
+      - Controls: getting-started/controls.md
+  - Game Modes:
+      - Overview: game-modes/index.md
+      - Classic Mode: game-modes/classic.md
+      - Sandbox Mode: game-modes/sandbox.md
+  - Survival:
+      - Overview: survival/index.md
+      - Survival Basics: survival/basics.md
+      - First Shelter: survival/build-your-first-shelter.md
+  - Blocks:
+      - Overview: blocks/index.md
+      - Block Types: blocks/block-types.md
+  - Items:
+      - Overview: items/index.md
+      - Item Types: items/item-types.md
+  - Crafting:
+      - Overview: crafting/index.md
+      - Crafting Basics: crafting/crafting-basics.md
+  - Commands:
+      - Overview: commands/index.md
+      - Command Basics: commands/command-basics.md
+  - JavaScript API:
+      - Overview: javascript-api/index.md
+      - API Introduction: javascript-api/introduction.md
+      - World API: javascript-api/world-api.md
+  - Tutorials:
+      - Overview: tutorials/index.md
+      - First Day Survival: tutorials/first-day-survival.md
+  - Tips:
+      - Overview: tips/index.md
+      - Beginner Tips: tips/beginner-tips.md
+  - Troubleshooting:
+      - Overview: troubleshooting/index.md
+      - Common Issues: troubleshooting/common-issues.md
+  - FAQ:
+      - Overview: faq/index.md
+      - FAQ: faq/faq.md
+  - Glossary:
+      - Overview: glossary/index.md
+      - Glossary Terms: glossary/glossary-terms.md
+theme:
+  name: material
+  language: en
+plugins:
+  - search
